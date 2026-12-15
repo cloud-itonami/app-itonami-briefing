@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-briefing-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiBriefing",
+  "ontologySha256": "b51023b66a16880c0d1813c82fc073abf6f876850716e276686a256b038ff440",
+  "ontologyMetadataSha256": "05eaf1535dc5a1ea34dc546cb7c151cba61d8f93fd1a0a7e7f549cb7a121fc3f",
+  "sdkTreeSha256": "c5c253632ed2cbc2b9c5714b12fb4e157efbaeb1a8b4a26f789b79630aff5fa5",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "4d2c1675d5c9a34b11189a2c84f22474f986462323f1f59a3a79479dbf65e6c6"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "337839e9706e060876ace7dfdeafa5afd67d055c483c903c1fa1026f98729cb5"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "633ced3ab608e4f2416427e55d591b9f4f02772a24a3543e307f5d1b2f39b1c5"
+    },
+    {
+      "path": "sdk/ontology/actions/activateValidationRule.ts",
+      "sha256": "82ee4ef5d772bdbdbd27945a807806e8fc82fb6fd15247034e9d61836c2250ec"
+    },
+    {
+      "path": "sdk/ontology/actions/deployPagesEditor.ts",
+      "sha256": "c1d598d15f24b1699e802ee93036f021bfbfd6cb2210c9c1f1b0dba359c8ab3c"
+    },
+    {
+      "path": "sdk/ontology/actions/promoteDependencyFloor.ts",
+      "sha256": "f391b1052677d8350dca9ea692fb1e6fdc6ff056992d2b3855ce8c7aaf04c08a"
+    },
+    {
+      "path": "sdk/ontology/actions/publishBriefingDocument.ts",
+      "sha256": "0a2b9a2b7df3a1cee2a14f25eda1e315708ce01760c2327f5e5c46282f40ef31"
+    },
+    {
+      "path": "sdk/ontology/actions/resetCiFailureCount.ts",
+      "sha256": "317b8a56e30f39bce7fccaf23eb0931bc77ade3b00eeb04c165f867c94af507e"
+    },
+    {
+      "path": "sdk/ontology/actions/runTestSuite.ts",
+      "sha256": "085a758859e73ab71931074207a79d391cb19cb8c1407e464c17a04ca52049d4"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "3444aebb82768c94e8a74d098a8b508cc8f70d3ae80bfe5441b71fdd2478492a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "1c4021b623c251b6440fff9cd8ec1623283863bdeacb868e87e1509247bb06f9"
+    },
+    {
+      "path": "sdk/ontology/objects/BriefingDocument.ts",
+      "sha256": "1171177e6af6402bae25cb1cebb2f9e253e93989a447d7061d00fa537c278a03"
+    },
+    {
+      "path": "sdk/ontology/objects/CiPipeline.ts",
+      "sha256": "35a81d9f6624fef3e7c4d077ce93d3d481dc3ef7d0f0eb12f52d949e7fd8aae9"
+    },
+    {
+      "path": "sdk/ontology/objects/DependencyFloor.ts",
+      "sha256": "4fb18b535b075ea59eba2c1f3e83cd6e2590291c1ba08cf9884357abc6425f59"
+    },
+    {
+      "path": "sdk/ontology/objects/PagesEditor.ts",
+      "sha256": "71a7817334ce8223b00f05ea46168b0bd96ef75eeb39f9249095bb02bd5397e2"
+    },
+    {
+      "path": "sdk/ontology/objects/TestSuite.ts",
+      "sha256": "4d6748c8247627d7899d833daaa030ae816fe9e7bef5df7ffa233607c7d78eec"
+    },
+    {
+      "path": "sdk/ontology/objects/ValidationRule.ts",
+      "sha256": "f9a1ee2339e873bb9a5e26d04f5e988f661c739bcd2858a77d3113a063a3ab5d"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
