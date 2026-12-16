@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace promoteDependencyFloor {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactId: {
-      displayName: 'ArtifactId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,11 +53,17 @@ export namespace promoteDependencyFloor {
       nullable: false;
       type: 'string';
     };
-    isExplicitFloor: {
-      displayName: 'IsExplicitFloor';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     pinnedSha: {
       displayName: 'PinnedSha';
@@ -65,8 +71,14 @@ export namespace promoteDependencyFloor {
       nullable: false;
       type: 'string';
     };
-    rationale: {
-      displayName: 'Rationale';
+    promotedAt: {
+      displayName: 'PromotedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,10 +98,10 @@ export namespace promoteDependencyFloor {
   };
 
   /**
-   * Updates the pinned SHA to a newer commit while maintaining the explicit floor guarantee.
+   * Promotes a dependency floor to active status, pinning a new SHA.
    */
   export interface Params {
-    readonly artifactId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +115,15 @@ export namespace promoteDependencyFloor {
 
     readonly groupId: ActionParam.PrimitiveType<'string'>;
 
-    readonly isExplicitFloor?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly pinnedSha: ActionParam.PrimitiveType<'string'>;
 
-    readonly rationale?: ActionParam.PrimitiveType<'string'> | null;
+    readonly promotedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace promoteDependencyFloor {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the pinned SHA to a newer commit while maintaining the explicit floor guarantee.
+     * Promotes a dependency floor to active status, pinning a new SHA.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: promoteDependencyFloor.Params,
@@ -132,29 +148,31 @@ export namespace promoteDependencyFloor {
 }
 
 /**
- * Updates the pinned SHA to a newer commit while maintaining the explicit floor guarantee.
+ * Promotes a dependency floor to active status, pinning a new SHA.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} artifactId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} groupId
- * @param {ActionParam.PrimitiveType<"boolean">} [isExplicitFloor]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} pinnedSha
- * @param {ActionParam.PrimitiveType<"string">} [rationale]
+ * @param {ActionParam.PrimitiveType<"timestamp">} promotedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface promoteDependencyFloor extends ActionDefinition<promoteDependencyFloor.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'promoteDependencyFloor';
-    description: 'Updates the pinned SHA to a newer commit while maintaining the explicit floor guarantee.';
+    description: 'Promotes a dependency floor to active status, pinning a new SHA.';
     displayName: 'Promote Dependency Floor';
     modifiedEntities: {
       DependencyFloor: {

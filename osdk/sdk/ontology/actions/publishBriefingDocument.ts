@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishBriefingDocument {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    documentTitle: {
-      displayName: 'DocumentTitle';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,23 +47,41 @@ export namespace publishBriefingDocument {
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
+    isArchived: {
+      displayName: 'IsArchived';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    modelVersion: {
-      displayName: 'ModelVersion';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    publishedAt: {
+      displayName: 'PublishedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revisionCount: {
+      displayName: 'RevisionCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    title: {
+      displayName: 'Title';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    sectionCount: {
-      displayName: 'SectionCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,12 +98,12 @@ export namespace publishBriefingDocument {
   };
 
   /**
-   * Marks a briefing document as published and triggers deployment to the Pages editor.
+   * Publishes a briefing document after all validation rules pass.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly documentTitle: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -95,11 +113,17 @@ export namespace publishBriefingDocument {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished: ActionParam.PrimitiveType<'boolean'>;
+    readonly isArchived?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly modelVersion: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sectionCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly revisionCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly title: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace publishBriefingDocument {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a briefing document as published and triggers deployment to the Pages editor.
+     * Publishes a briefing document after all validation rules pass.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishBriefingDocument.Params,
@@ -124,28 +148,31 @@ export namespace publishBriefingDocument {
 }
 
 /**
- * Marks a briefing document as published and triggers deployment to the Pages editor.
+ * Publishes a briefing document after all validation rules pass.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} documentTitle
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isPublished
- * @param {ActionParam.PrimitiveType<"string">} modelVersion
- * @param {ActionParam.PrimitiveType<"integer">} [sectionCount]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isArchived]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} revisionCount
+ * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishBriefingDocument extends ActionDefinition<publishBriefingDocument.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishBriefingDocument';
-    description: 'Marks a briefing document as published and triggers deployment to the Pages editor.';
+    description: 'Publishes a briefing document after all validation rules pass.';
     displayName: 'Publish Briefing Document';
     modifiedEntities: {
       BriefingDocument: {

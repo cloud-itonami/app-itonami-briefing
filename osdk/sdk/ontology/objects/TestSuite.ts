@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BriefingDocument } from './BriefingDocument.js';
 import type { CiPipeline } from './CiPipeline.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,25 +17,32 @@ import type {
 
 export namespace TestSuite {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPortable'
+    | 'isBlocking'
     | 'lastRunAt'
+    | 'ontologyVerificationState'
     | 'passRate'
+    | 'repositoryAnchorId'
     | 'suiteName'
-    | 'testCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredDocuments: BriefingDocument.ObjectSet;
-    readonly executingPipeline: $SingleLinkAccessor<CiPipeline>;
+    readonly ciPipeline: $SingleLinkAccessor<CiPipeline>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,9 +76,9 @@ export namespace TestSuite {
     /**
      *   property status: active
      *
-     *   display name: 'IsPortable'
+     *   display name: 'IsBlocking'
      */
-    readonly isPortable: $PropType['boolean'] | undefined;
+    readonly isBlocking: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +88,27 @@ export namespace TestSuite {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PassRate'
      */
     readonly passRate: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SuiteName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly suiteName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestCount'
+     *   display name: 'SuiteName'
      */
-    readonly testCount: $PropType['integer'] | undefined;
+    readonly suiteName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +151,7 @@ export interface TestSuite extends $ObjectTypeDefinition {
     strictProps: TestSuite.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TestSuite';
-    description: 'A kotoba.test-compatible test suite defined under the test/ directory, exercising briefing model logic.';
+    description: 'A kotoba.test-compatible test suite run against the briefing model.';
     displayName: 'Test Suite';
     icon: {
       type: 'blueprint';
@@ -148,19 +160,24 @@ export interface TestSuite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredDocuments: $ObjectMetadata.Link<BriefingDocument, true>;
-      executingPipeline: $ObjectMetadata.Link<CiPipeline, false>;
+      ciPipeline: $ObjectMetadata.Link<CiPipeline, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,9 +211,9 @@ export interface TestSuite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPortable'
+       *   display name: 'IsBlocking'
        */
-      isPortable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +223,27 @@ export interface TestSuite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PassRate'
        */
       passRate: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SuiteName'
+       *   display name: 'RepositoryAnchorId'
        */
-      suiteName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestCount'
+       *   display name: 'SuiteName'
        */
-      testCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      suiteName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

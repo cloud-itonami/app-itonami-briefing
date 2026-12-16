@@ -17,30 +17,44 @@ import type {
 
 export namespace ValidationRule {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'digest'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastModified'
-    | 'ruleExpression'
+    | 'lastEvaluatedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'ruleName'
-    | 'severity'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly validatesDocuments: $SingleLinkAccessor<BriefingDocument>;
+    readonly governedDocuments: BriefingDocument.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Digest'
+     */
+    readonly digest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +88,27 @@ export namespace ValidationRule {
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'LastEvaluatedAt'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleExpression'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ruleExpression: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RuleName'
      */
     readonly ruleName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Severity'
-     */
-    readonly severity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface ValidationRule extends $ObjectTypeDefinition {
     strictProps: ValidationRule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ValidationRule';
-    description: 'A rule defined in src/briefing/validate.cljk that constrains briefing model data.';
+    description: 'A rule governing VALIDATE_ONLY or VALIDATE_AND_EXECUTE admission.';
     displayName: 'Validation Rule';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface ValidationRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      validatesDocuments: $ObjectMetadata.Link<BriefingDocument, false>;
+      governedDocuments: $ObjectMetadata.Link<BriefingDocument, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,21 @@ export interface ValidationRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Digest'
+       */
+      digest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +223,27 @@ export interface ValidationRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'LastEvaluatedAt'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleExpression'
+       *   display name: 'OntologyVerificationState'
        */
-      ruleExpression: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RuleName'
        */
       ruleName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Severity'
-       */
-      severity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
