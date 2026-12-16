@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { BriefingDocument } from './BriefingDocument.js';
 import type { TestSuite } from './TestSuite.js';
 import type { DependencyFloor } from './DependencyFloor.js';
 import type {
@@ -18,31 +19,34 @@ import type {
 
 export namespace CiPipeline {
   export type PropertyKeys =
-    | 'consecutiveFailures'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'failureCount'
     | 'governanceStatus'
-    | 'lastSuccessfulRun'
-    | 'runDurationSeconds'
-    | 'triggerBranch'
+    | 'isGreen'
+    | 'ontologyVerificationState'
+    | 'pipelineName'
+    | 'repositoryAnchorId'
+    | 'startedAt'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'workflowName';
+    | 'validationDigest';
 
   export interface Links {
-    readonly executedSuites: TestSuite.ObjectSet;
-    readonly guardingFloors: $SingleLinkAccessor<DependencyFloor>;
+    readonly briefingDocument: $SingleLinkAccessor<BriefingDocument>;
+    readonly dependencyFloor: $SingleLinkAccessor<DependencyFloor>;
+    readonly testSuites: TestSuite.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConsecutiveFailures'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consecutiveFailures: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,27 +74,45 @@ export namespace CiPipeline {
     /**
      *   property status: active
      *
+     *   display name: 'FailureCount'
+     */
+    readonly failureCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastSuccessfulRun'
+     *   display name: 'IsGreen'
      */
-    readonly lastSuccessfulRun: $PropType['timestamp'] | undefined;
+    readonly isGreen: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunDurationSeconds'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly runDurationSeconds: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TriggerBranch'
+     *   display name: 'PipelineName'
      */
-    readonly triggerBranch: $PropType['string'] | undefined;
+    readonly pipelineName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -103,12 +125,6 @@ export namespace CiPipeline {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WorkflowName'
-     */
-    readonly workflowName: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +155,7 @@ export interface CiPipeline extends $ObjectTypeDefinition {
     strictProps: CiPipeline.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CiPipeline';
-    description: 'A continuous-integration pipeline defined in .github/workflows/ci.yml that validates and tests the briefing model.';
+    description: 'Continuous integration pipeline run associated with the briefing repository.';
     displayName: 'CI Pipeline';
     icon: {
       type: 'blueprint';
@@ -148,14 +164,15 @@ export interface CiPipeline extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      executedSuites: $ObjectMetadata.Link<TestSuite, true>;
-      guardingFloors: $ObjectMetadata.Link<DependencyFloor, false>;
+      briefingDocument: $ObjectMetadata.Link<BriefingDocument, false>;
+      dependencyFloor: $ObjectMetadata.Link<DependencyFloor, false>;
+      testSuites: $ObjectMetadata.Link<TestSuite, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +181,9 @@ export interface CiPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConsecutiveFailures'
+       *   display name: 'CanonicalTargetId'
        */
-      consecutiveFailures: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,27 +211,45 @@ export interface CiPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FailureCount'
+       */
+      failureCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastSuccessfulRun'
+       *   display name: 'IsGreen'
        */
-      lastSuccessfulRun: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isGreen: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunDurationSeconds'
+       *   display name: 'OntologyVerificationState'
        */
-      runDurationSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TriggerBranch'
+       *   display name: 'PipelineName'
        */
-      triggerBranch: $PropertyDef<'string', 'nullable', 'single'>;
+      pipelineName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,12 +262,6 @@ export interface CiPipeline extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WorkflowName'
-       */
-      workflowName: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.CiPipeline';
     status: 'ACTIVE';

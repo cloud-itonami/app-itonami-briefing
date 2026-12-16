@@ -15,6 +15,8 @@ export {
   BriefingDocument,
   CiPipeline,
   DependencyFloor,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   PagesEditor,
   TestSuite,
   ValidationRule,

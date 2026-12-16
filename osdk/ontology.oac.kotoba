@@ -2,121 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.itonamibriefing.ontology
+(ontology cloud.itonami.briefingontology.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-briefing")
-  (:iri-base "https://itonami.cloud/ns/itonami-briefing#")
+  (:iri-base "https://itonami.cloud/ns/briefing-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :itonami-briefing/BriefingDocument
+  (class :briefing-ontology/BriefingDocument
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-briefing/DomainGovernedArtifact])
-    (:primary-key :itonami-briefing/entityId)
-    (:required [:itonami-briefing/entityId :itonami-briefing/documentTitle :itonami-briefing/modelVersion :itonami-briefing/isPublished :itonami-briefing/sectionCount])
-    (:invariant "A BriefingDocument must have a non-empty documentTitle and a modelVersion matching the current kotoba-lang/briefing release.")
-    (:meaning "Enforces that every briefing document conforms to the structural schema defined in src/briefing/model.cljk."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :briefing-ontology/entityId)
+    (:required [:briefing-ontology/entityId :briefing-ontology/title :briefing-ontology/publishedAt :briefing-ontology/revisionCount :briefing-ontology/isArchived])
+    (:invariant "A BriefingDocument may only be published when all associated ValidationRules evaluate to true.")
+    (:meaning "governed-artifact"))
 
-  (class :itonami-briefing/ValidationRule
+  (class :briefing-ontology/CiPipeline
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-briefing/DomainGovernedArtifact])
-    (:primary-key :itonami-briefing/entityId)
-    (:required [:itonami-briefing/entityId :itonami-briefing/ruleName :itonami-briefing/ruleExpression :itonami-briefing/severity :itonami-briefing/isActive :itonami-briefing/lastModified])
-    (:invariant "Every DependencyFloor must have isExplicitFloor=true and a pinnedSha that is a full 40-character git SHA.")
-    (:meaning "Guarantees that dependency floors in deps.edn are explicit and pinned to exact SHAs."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :briefing-ontology/entityId)
+    (:required [:briefing-ontology/entityId :briefing-ontology/pipelineName :briefing-ontology/startedAt :briefing-ontology/failureCount :briefing-ontology/isGreen])
+    (:invariant "A CiPipeline must have failureCount >= 0 and isGreen reflects the most recent run outcome.")
+    (:meaning "execution-monitor"))
 
-  (class :itonami-briefing/TestSuite
+  (class :briefing-ontology/DependencyFloor
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-briefing/DomainGovernedArtifact])
-    (:primary-key :itonami-briefing/entityId)
-    (:required [:itonami-briefing/entityId :itonami-briefing/suiteName :itonami-briefing/testCount :itonami-briefing/passRate :itonami-briefing/lastRunAt :itonami-briefing/isPortable])
-    (:invariant "A TestSuite with isPortable=true must not reference any platform-specific test runner beyond cognitect-labs/test-runner.")
-    (:meaning "Ensures that test suites marked as portable can run via test/run_portable.cljk without platform-specific dependencies."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :briefing-ontology/entityId)
+    (:required [:briefing-ontology/entityId :briefing-ontology/groupId :briefing-ontology/pinnedSha :briefing-ontology/promotedAt :briefing-ontology/isActive])
+    (:invariant "A DependencyFloor must have a non-empty pinnedSha and cannot be deactivated while referenced by an active CiPipeline.")
+    (:meaning "version-pin"))
 
-  (class :itonami-briefing/CiPipeline
+  (class :briefing-ontology/ValidationRule
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-briefing/DomainGovernedArtifact])
-    (:primary-key :itonami-briefing/entityId)
-    (:required [:itonami-briefing/entityId :itonami-briefing/workflowName :itonami-briefing/triggerBranch :itonami-briefing/runDurationSeconds :itonami-briefing/consecutiveFailures :itonami-briefing/lastSuccessfulRun])
-    (:invariant "A PagesEditor with isLocalOnly=true must have an editorUrl rooted at kotoba-lang.github.io with no external domain references.")
-    (:meaning "Enforces that the Pages editor does not redirect to external hosts."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :briefing-ontology/entityId)
+    (:required [:briefing-ontology/entityId :briefing-ontology/ruleName :briefing-ontology/digest :briefing-ontology/isActive :briefing-ontology/lastEvaluatedAt])
+    (:invariant "A ValidationRule digest must be a valid SHA-256 hex string and isActive must be explicitly set.")
+    (:meaning "admission-gate"))
 
-  (class :itonami-briefing/DependencyFloor
+  (class :briefing-ontology/PagesEditor
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-briefing/DomainGovernedArtifact])
-    (:primary-key :itonami-briefing/entityId)
-    (:required [:itonami-briefing/entityId :itonami-briefing/groupId :itonami-briefing/artifactId :itonami-briefing/pinnedSha :itonami-briefing/isExplicitFloor :itonami-briefing/rationale])
-    (:invariant "A CiPipeline with consecutiveFailures > 0 must have lastSuccessfulRun older than the most recent commit timestamp.")
-    (:meaning "Tracks pipeline health and prevents silent regressions."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :briefing-ontology/entityId)
+    (:required [:briefing-ontology/entityId :briefing-ontology/editorUrl :briefing-ontology/deployedAt :briefing-ontology/isDeployed :briefing-ontology/version])
+    (:invariant "A PagesEditor must have a local editorUrl and cannot be deployed while isDeployed is already true.")
+    (:meaning "authoring-surface"))
 
-  (class :itonami-briefing/PagesEditor
+  (class :briefing-ontology/TestSuite
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-briefing/DomainGovernedArtifact])
-    (:primary-key :itonami-briefing/entityId)
-    (:required [:itonami-briefing/entityId :itonami-briefing/editorUrl :itonami-briefing/isLocalOnly :itonami-briefing/renderedDocumentCount :itonami-briefing/lastDeployedAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "The local Pages editor hosted at kotoba-lang.github.io/briefing/ that renders briefing documents without external redirects."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :briefing-ontology/entityId)
+    (:required [:briefing-ontology/entityId :briefing-ontology/suiteName :briefing-ontology/passRate :briefing-ontology/lastRunAt :briefing-ontology/isBlocking])
+    (:invariant "A TestSuite passRate must be in [0.0, 1.0] and isBlocking determines deployment gate eligibility.")
+    (:meaning "verification-harness"))
 
-  (relation :itonami-briefing/briefingDocumentValidatedBy
-    (:from :itonami-briefing/BriefingDocument)
-    (:to :itonami-briefing/ValidationRule)
-    (:foreign-key :itonami-briefing/entityId))
+  (relation :briefing-ontology/briefingDocumentCiPipeline
+    (:from :briefing-ontology/BriefingDocument)
+    (:to :briefing-ontology/CiPipeline)
+    (:foreign-key :briefing-ontology/entityId))
 
-  (relation :itonami-briefing/testSuiteCoversModel
-    (:from :itonami-briefing/TestSuite)
-    (:to :itonami-briefing/BriefingDocument)
-    (:foreign-key :itonami-briefing/entityId))
+  (relation :briefing-ontology/ciPipelineTestSuite
+    (:from :briefing-ontology/CiPipeline)
+    (:to :briefing-ontology/TestSuite)
+    (:foreign-key :briefing-ontology/entityId))
 
-  (relation :itonami-briefing/ciPipelineExecutesSuite
-    (:from :itonami-briefing/CiPipeline)
-    (:to :itonami-briefing/TestSuite)
-    (:foreign-key :itonami-briefing/entityId))
+  (relation :briefing-ontology/validationRuleBriefingDocument
+    (:from :briefing-ontology/ValidationRule)
+    (:to :briefing-ontology/BriefingDocument)
+    (:foreign-key :briefing-ontology/entityId))
 
-  (relation :itonami-briefing/dependencyFloorGuardsPipeline
-    (:from :itonami-briefing/DependencyFloor)
-    (:to :itonami-briefing/CiPipeline)
-    (:foreign-key :itonami-briefing/entityId))
+  (relation :briefing-ontology/dependencyFloorCiPipeline
+    (:from :briefing-ontology/DependencyFloor)
+    (:to :briefing-ontology/CiPipeline)
+    (:foreign-key :briefing-ontology/entityId))
 
-  (relation :itonami-briefing/pagesEditorRendersDocument
-    (:from :itonami-briefing/PagesEditor)
-    (:to :itonami-briefing/BriefingDocument)
-    (:foreign-key :itonami-briefing/entityId))
+  (relation :briefing-ontology/pagesEditorBriefingDocument
+    (:from :briefing-ontology/PagesEditor)
+    (:to :briefing-ontology/BriefingDocument)
+    (:foreign-key :briefing-ontology/entityId))
 
-  (action :itonami-briefing/publish-briefing-document
-    (:target :itonami-briefing/BriefingDocument)
+  (cross-relation :briefing-ontology/briefingOntologyToRepositoryAnchor
+    (:from :briefing-ontology/BriefingDocument)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :briefing-ontology/repositoryAnchorId))
+
+  (cross-relation :briefing-ontology/briefingOntologyToCanonicalParent
+    (:from :briefing-ontology/BriefingDocument)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :briefing-ontology/canonicalTargetId))
+
+  (action :briefing-ontology/publish-briefing-document
+    (:target :briefing-ontology/BriefingDocument)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a briefing document as published and triggers deployment to the Pages editor."))
+    (:meaning "Publishes a briefing document after all validation rules pass."))
 
-  (action :itonami-briefing/activate-validation-rule
-    (:target :itonami-briefing/ValidationRule)
+  (action :briefing-ontology/promote-dependency-floor
+    (:target :briefing-ontology/DependencyFloor)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Enables a validation rule so it is enforced during briefing model checks."))
+    (:meaning "Promotes a dependency floor to active status, pinning a new SHA."))
 
-  (action :itonami-briefing/run-test-suite
-    (:target :itonami-briefing/TestSuite)
+  (action :briefing-ontology/reset-ci-failure-count
+    (:target :briefing-ontology/CiPipeline)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Executes a kotoba.test-compatible test suite and records the pass rate and timestamp."))
+    (:meaning "Resets the cumulative failure counter for a CI pipeline run."))
 
-  (action :itonami-briefing/reset-ci-failure-count
-    (:target :itonami-briefing/CiPipeline)
+  (action :briefing-ontology/run-test-suite
+    (:target :briefing-ontology/TestSuite)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Resets the consecutive failure counter after a successful pipeline run."))
+    (:meaning "Executes the kotoba.test suite and records pass/fail results."))
 
-  (action :itonami-briefing/promote-dependency-floor
-    (:target :itonami-briefing/DependencyFloor)
+  (action :briefing-ontology/deploy-pages-editor
+    (:target :briefing-ontology/PagesEditor)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates the pinned SHA to a newer commit while maintaining the explicit floor guarantee."))
+    (:meaning "Deploys the local Pages editor artifact to the hosting environment."))
 
-  (action :itonami-briefing/deploy-pages-editor
-    (:target :itonami-briefing/PagesEditor)
+  (action :briefing-ontology/activate-validation-rule
+    (:target :briefing-ontology/ValidationRule)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Triggers a deployment of the Pages editor with the latest briefing documents."))
+    (:meaning "Activates a validation rule to enforce VALIDATE_ONLY or VALIDATE_AND_EXECUTE admission."))
 
 )

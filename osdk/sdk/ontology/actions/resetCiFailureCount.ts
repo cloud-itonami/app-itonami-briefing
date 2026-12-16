@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace resetCiFailureCount {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    consecutiveFailures: {
-      displayName: 'ConsecutiveFailures';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,29 +41,47 @@ export namespace resetCiFailureCount {
       nullable: false;
       type: 'string';
     };
+    failureCount: {
+      displayName: 'FailureCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lastSuccessfulRun: {
-      displayName: 'LastSuccessfulRun';
+    isGreen: {
+      displayName: 'IsGreen';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
     };
-    runDurationSeconds: {
-      displayName: 'RunDurationSeconds';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
-    triggerBranch: {
-      displayName: 'TriggerBranch';
+    pipelineName: {
+      displayName: 'PipelineName';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    startedAt: {
+      displayName: 'StartedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,19 +95,13 @@ export namespace resetCiFailureCount {
       nullable: false;
       type: 'string';
     };
-    workflowName: {
-      displayName: 'WorkflowName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Resets the consecutive failure counter after a successful pipeline run.
+   * Resets the cumulative failure counter for a CI pipeline run.
    */
   export interface Params {
-    readonly consecutiveFailures?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,25 +111,29 @@ export namespace resetCiFailureCount {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly failureCount: ActionParam.PrimitiveType<'integer'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastSuccessfulRun?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isGreen?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly runDurationSeconds: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly triggerBranch: ActionParam.PrimitiveType<'string'>;
+    readonly pipelineName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly workflowName: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Resets the consecutive failure counter after a successful pipeline run.
+     * Resets the cumulative failure counter for a CI pipeline run.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: resetCiFailureCount.Params,
@@ -132,29 +148,31 @@ export namespace resetCiFailureCount {
 }
 
 /**
- * Resets the consecutive failure counter after a successful pipeline run.
+ * Resets the cumulative failure counter for a CI pipeline run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [consecutiveFailures]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"integer">} failureCount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSuccessfulRun]
- * @param {ActionParam.PrimitiveType<"integer">} runDurationSeconds
- * @param {ActionParam.PrimitiveType<"string">} triggerBranch
+ * @param {ActionParam.PrimitiveType<"boolean">} [isGreen]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} pipelineName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} workflowName
  */
 export interface resetCiFailureCount extends ActionDefinition<resetCiFailureCount.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'resetCiFailureCount';
-    description: 'Resets the consecutive failure counter after a successful pipeline run.';
+    description: 'Resets the cumulative failure counter for a CI pipeline run.';
     displayName: 'Reset CI Failure Count';
     modifiedEntities: {
       CiPipeline: {

@@ -17,30 +17,32 @@ import type {
 
 export namespace DependencyFloor {
   export type PropertyKeys =
-    | 'artifactId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'groupId'
-    | 'isExplicitFloor'
+    | 'isActive'
+    | 'ontologyVerificationState'
     | 'pinnedSha'
-    | 'rationale'
+    | 'promotedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly guardedPipelines: CiPipeline.ObjectSet;
+    readonly pipelineRuns: CiPipeline.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly artifactId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +82,15 @@ export namespace DependencyFloor {
     /**
      *   property status: active
      *
-     *   display name: 'IsExplicitFloor'
+     *   display name: 'IsActive'
      */
-    readonly isExplicitFloor: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +100,15 @@ export namespace DependencyFloor {
     /**
      *   property status: active
      *
-     *   display name: 'Rationale'
+     *   display name: 'PromotedAt'
      */
-    readonly rationale: $PropType['string'] | undefined;
+    readonly promotedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface DependencyFloor extends $ObjectTypeDefinition {
     strictProps: DependencyFloor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DependencyFloor';
-    description: 'A pinned dependency declaration in deps.edn that establishes an explicit minimum version floor for a kotoba-lang library.';
+    description: 'A pinned dependency version floor ensuring deterministic builds.';
     displayName: 'Dependency Floor';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface DependencyFloor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      guardedPipelines: $ObjectMetadata.Link<CiPipeline, true>;
+      pipelineRuns: $ObjectMetadata.Link<CiPipeline, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,9 @@ export interface DependencyFloor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactId'
+       *   display name: 'CanonicalTargetId'
        */
-      artifactId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +217,15 @@ export interface DependencyFloor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsExplicitFloor'
+       *   display name: 'IsActive'
        */
-      isExplicitFloor: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +235,15 @@ export interface DependencyFloor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Rationale'
+       *   display name: 'PromotedAt'
        */
-      rationale: $PropertyDef<'string', 'nullable', 'single'>;
+      promotedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,8 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deployPagesEditor {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    deployedAt: {
+      displayName: 'DeployedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -47,23 +59,23 @@ export namespace deployPagesEditor {
       nullable: false;
       type: 'string';
     };
-    isLocalOnly: {
-      displayName: 'IsLocalOnly';
+    isDeployed: {
+      displayName: 'IsDeployed';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    lastDeployedAt: {
-      displayName: 'LastDeployedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    renderedDocumentCount: {
-      displayName: 'RenderedDocumentCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,13 +89,23 @@ export namespace deployPagesEditor {
       nullable: false;
       type: 'string';
     };
+    version: {
+      displayName: 'Version';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
   };
 
   /**
-   * Triggers a deployment of the Pages editor with the latest briefing documents.
+   * Deploys the local Pages editor artifact to the hosting environment.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly deployedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly editorUrl: ActionParam.PrimitiveType<'string'>;
 
@@ -95,21 +117,23 @@ export namespace deployPagesEditor {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isLocalOnly: ActionParam.PrimitiveType<'boolean'>;
+    readonly isDeployed: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastDeployedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly renderedDocumentCount: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly version?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Triggers a deployment of the Pages editor with the latest briefing documents.
+     * Deploys the local Pages editor artifact to the hosting environment.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deployPagesEditor.Params,
@@ -124,28 +148,31 @@ export namespace deployPagesEditor {
 }
 
 /**
- * Triggers a deployment of the Pages editor with the latest briefing documents.
+ * Deploys the local Pages editor artifact to the hosting environment.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} deployedAt
  * @param {ActionParam.PrimitiveType<"string">} editorUrl
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isLocalOnly
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastDeployedAt]
- * @param {ActionParam.PrimitiveType<"integer">} renderedDocumentCount
+ * @param {ActionParam.PrimitiveType<"boolean">} isDeployed
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} [version]
  */
 export interface deployPagesEditor extends ActionDefinition<deployPagesEditor.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deployPagesEditor';
-    description: 'Triggers a deployment of the Pages editor with the latest briefing documents.';
+    description: 'Deploys the local Pages editor artifact to the hosting environment.';
     displayName: 'Deploy Pages Editor';
     modifiedEntities: {
       PagesEditor: {

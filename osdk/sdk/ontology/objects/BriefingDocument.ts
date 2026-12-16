@@ -1,9 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { CiPipeline } from './CiPipeline.js';
 import type { ValidationRule } from './ValidationRule.js';
-import type { TestSuite } from './TestSuite.js';
 import type { PagesEditor } from './PagesEditor.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,37 +21,42 @@ import type {
 
 export namespace BriefingDocument {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'documentTitle'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
-    | 'modelVersion'
-    | 'sectionCount'
+    | 'isArchived'
+    | 'ontologyVerificationState'
+    | 'publishedAt'
+    | 'repositoryAnchorId'
+    | 'revisionCount'
+    | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly appliedRules: ValidationRule.ObjectSet;
-    readonly coveringSuites: $SingleLinkAccessor<TestSuite>;
-    readonly renderingEditors: $SingleLinkAccessor<PagesEditor>;
+    readonly authoringEditor: $SingleLinkAccessor<PagesEditor>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly ciPipelineRuns: CiPipeline.ObjectSet;
+    readonly governingRule: $SingleLinkAccessor<ValidationRule>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DocumentTitle'
+     *   display name: 'CreatedAt'
      */
-    readonly documentTitle: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -77,21 +84,39 @@ export namespace BriefingDocument {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'IsArchived'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly isArchived: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ModelVersion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly modelVersion: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SectionCount'
+     *   display name: 'PublishedAt'
      */
-    readonly sectionCount: $PropType['integer'] | undefined;
+    readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RevisionCount'
+     */
+    readonly revisionCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Title'
+     */
+    readonly title: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +159,7 @@ export interface BriefingDocument extends $ObjectTypeDefinition {
     strictProps: BriefingDocument.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BriefingDocument';
-    description: 'A briefing artifact produced by the kotoba-lang/briefing model, representing a structured document ready for publication.';
+    description: 'A published briefing artifact produced by the CLJC model pipeline.';
     displayName: 'Briefing Document';
     icon: {
       type: 'blueprint';
@@ -143,15 +168,17 @@ export interface BriefingDocument extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      appliedRules: $ObjectMetadata.Link<ValidationRule, true>;
-      coveringSuites: $ObjectMetadata.Link<TestSuite, false>;
-      renderingEditors: $ObjectMetadata.Link<PagesEditor, false>;
+      authoringEditor: $ObjectMetadata.Link<PagesEditor, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      ciPipelineRuns: $ObjectMetadata.Link<CiPipeline, true>;
+      governingRule: $ObjectMetadata.Link<ValidationRule, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,15 +187,15 @@ export interface BriefingDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DocumentTitle'
+       *   display name: 'CreatedAt'
        */
-      documentTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,21 +223,39 @@ export interface BriefingDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'IsArchived'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isArchived: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ModelVersion'
+       *   display name: 'OntologyVerificationState'
        */
-      modelVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SectionCount'
+       *   display name: 'PublishedAt'
        */
-      sectionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RevisionCount'
+       */
+      revisionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Title'
+       */
+      title: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
